@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7M Consistency & Wealth</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1f2937">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen antialiased select-none">
+
+    <header class="bg-gray-800 border-b border-gray-750 sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-emerald-500 text-gray-950 p-2 rounded-lg font-black text-xl tracking-wider">7M</div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white">Consistency & Wealth</h1>
+                    <p class="text-xs text-gray-400">7-Month Gamified Growth Tracker (UGX)</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <label class="flex items-center gap-2.5 bg-gray-900/50 border border-gray-750 px-4 py-2 rounded-xl cursor-pointer hover:bg-gray-900 transition">
+                    <input type="checkbox" id="incomeSecuredCb" class="w-4 h-4 rounded text-cyan-500 focus:ring-cyan-500 bg-gray-800 border-gray-700 cursor-pointer">
+                    <div class="text-left">
+                        <span class="block text-xs font-bold text-white leading-none">Income Secured</span>
+                        <span class="text-[10px] text-gray-400">Toggle if revenue hit today</span>
+                    </div>
+                </label>
+
+                <div class="flex items-center gap-2 bg-gray-900 p-1.5 rounded-xl border border-gray-700">
+                    <button id="prevDayBtn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-750 text-gray-300 rounded-lg text-sm font-medium transition cursor-pointer">&larr;</button>
+                    <div class="px-4 text-center min-w-[80px]">
+                        <span id="currentDayDisplay" class="text-sm font-bold block text-emerald-400">Day 1</span>
+                        <span class="text-[10px] text-gray-400 uppercase tracking-widest">Active Entry</span>
+                    </div>
+                    <button id="nextDayBtn" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-750 text-gray-300 rounded-lg text-sm font-medium transition cursor-pointer">&rarr;</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-gray-800 p-5 rounded-2xl border border-gray-750 flex flex-col justify-between shadow-sm">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Consistency Score</span>
+                        <span id="scorePercentage" class="text-xs font-bold px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full">0%</span>
+                    </div>
+                    <div class="my-2">
+                        <div class="w-full bg-gray-700 h-3 rounded-full overflow-hidden">
+                            <div id="scoreBar" class="bg-emerald-500 h-full transition-all duration-500 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2" id="scoreFeedback">Check off habits to accumulate metrics.</p>
+                </div>
+
+                <div class="bg-gray-800 p-5 rounded-2xl border border-gray-750 flex flex-col justify-between shadow-sm">
+                    <div class="flex justify-between items-start">
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Daily Revenue</span>
+                        <span class="text-xs font-bold px-2 py-0.5 bg-cyan-500/10 text-cyan-400 rounded-full">Active Revenue</span>
+                    </div>
+                    <div class="mt-3">
+                        <span class="text-2xl font-black text-white" id="dailyTotalDisplay">0 USh</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-2">Combined total across all tracked systems.</p>
+                </div>
+            </div>
+
+            <section class="bg-gray-800 rounded-2xl border border-gray-750 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <span class="w-2 h-5 bg-emerald-500 rounded-full inline-block"></span>
+                    Daily Consistency Tracker
+                </h3>
+                <p class="text-xs text-gray-400 mb-6">Complete non-negotiable routines to secure daily wins.</p>
+                
+                <div class="space-y-3" id="habitContainer">
+                    <label class="flex items-center justify-between p-4 bg-gray-900 rounded-xl border border-gray-750 cursor-pointer hover:border-gray-600 transition group">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-habit="1" class="habit-checkbox w-5 h-5 rounded text-emerald-500 focus:ring-emerald-500 bg-gray-800 border-gray-700 cursor-pointer">
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white transition">Core Skill Development</span>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">Habit 1</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-gray-900 rounded-xl border border-gray-750 cursor-pointer hover:border-gray-600 transition group">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-habit="2" class="habit-checkbox w-5 h-5 rounded text-emerald-500 focus:ring-emerald-500 bg-gray-800 border-gray-700 cursor-pointer">
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white transition">Physical Conditioning / Health</span>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">Habit 2</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-gray-900 rounded-xl border border-gray-750 cursor-pointer hover:border-gray-600 transition group">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-habit="3" class="habit-checkbox w-5 h-5 rounded text-emerald-500 focus:ring-emerald-500 bg-gray-800 border-gray-700 cursor-pointer">
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white transition">Project Milestone Progress</span>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">Habit 3</span>
+                    </label>
+
+                    <label class="flex items-center justify-between p-4 bg-gray-900 rounded-xl border border-gray-750 cursor-pointer hover:border-gray-600 transition group">
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" data-habit="4" class="habit-checkbox w-5 h-5 rounded text-emerald-500 focus:ring-emerald-500 bg-gray-800 border-gray-700 cursor-pointer">
+                            <span class="text-sm font-medium text-gray-300 group-hover:text-white transition">Review & Technical Strategy Planning</span>
+                        </div>
+                        <span class="text-xs font-mono text-gray-500">Habit 4</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="bg-gray-800 rounded-2xl border border-gray-750 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <span class="w-2 h-5 bg-cyan-500 rounded-full inline-block"></span>
+                    Active Wealth Matrix
+                </h3>
+                <p class="text-xs text-gray-400 mb-6">Log daily numeric profit metrics earned per engine.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="incomeContainer">
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750">
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Engine 1</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-gray-500 text-xs font-mono">USh</span>
+                            <input type="number" step="1" min="0" data-engine="1" placeholder="0" class="income-input w-full pl-11 pr-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-cyan-500 font-mono">
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750">
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Engine 2</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-gray-500 text-xs font-mono">USh</span>
+                            <input type="number" step="1" min="0" data-engine="2" placeholder="0" class="income-input w-full pl-11 pr-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-cyan-500 font-mono">
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750">
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Engine 3</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2 text-gray-500 text-xs font-mono">USh</span>
+                            <input type="number" step="1" min="0" data-engine="3" placeholder="0" class="income-input w-full pl-11 pr-3 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm text-white focus:outline-none focus:border-cyan-500 font-mono">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="space-y-6">
+            <section class="bg-gray-800 rounded-2xl border border-gray-750 p-6 shadow-sm">
+                <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                    <span class="w-2 h-5 bg-purple-500 rounded-full inline-block"></span>
+                    Macro Summary
+                </h3>
+                <p class="text-xs text-gray-400 mb-6">Compiled performance milestones.</p>
+
+                <div class="space-y-4">
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Cumulative Income</span>
+                            <span class="text-[10px] text-gray-500">All streams logged</span>
+                        </div>
+                        <span id="macroTotalWealth" class="text-lg font-mono font-bold text-white text-right break-all ml-2">0 USh</span>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Days with Revenue</span>
+                            <span class="text-[10px] text-gray-500">Days you secured money</span>
+                        </div>
+                        <span id="macroDaysWithIncome" class="text-xl font-mono font-bold text-cyan-400">0 Days</span>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750 flex justify-between items-center border-l-2 border-rose-500/40">
+                        <div>
+                            <span class="text-xs font-bold text-rose-400 uppercase tracking-wider block">Days Missed (No Income)</span>
+                            <span class="text-[10px] text-gray-500">Logged days without money</span>
+                        </div>
+                        <span id="macroDaysMissedIncome" class="text-xl font-mono font-bold text-rose-400">0 Days</span>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Avg Consistency</span>
+                            <span class="text-[10px] text-gray-500">Performance mean</span>
+                        </div>
+                        <span id="macroAvgConsistency" class="text-xl font-mono font-bold text-emerald-400">0%</span>
+                    </div>
+
+                    <div class="bg-gray-900 p-4 rounded-xl border border-gray-750 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs font-bold text-gray-400 uppercase tracking-wider block">Days Tracked</span>
+                            <span class="text-[10px] text-gray-500">Active engagement points</span>
+                        </div>
+                        <span id="macroDaysTracked" class="text-xl font-mono font-bold text-purple-400">0 / 210</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-750">
+                    <button id="clearDataBtn" class="w-full text-center py-2.5 text-xs text-rose-400 hover:text-rose-300 border border-rose-500/30 hover:border-rose-500 bg-rose-500/5 hover:bg-rose-500/10 rounded-xl transition font-medium cursor-pointer">
+                        Reset Application Database
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // PWA Background Engine Registration Code
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('PWA Service Worker running smoothly.'))
+                    .catch(err => console.log('Registration issue: ', err));
+            });
+        }
+
+        const MAX_DAYS = 210;
+        let currentDay = 1;
+        let trackerData = JSON.parse(localStorage.getItem('sevenMonthTrackerData')) || {};
+
+        const currentDayDisplay = document.getElementById('currentDayDisplay');
+        const prevDayBtn = document.getElementById('prevDayBtn');
+        const nextDayBtn = document.getElementById('nextDayBtn');
+        const habitCheckboxes = document.querySelectorAll('.habit-checkbox');
+        const incomeInputs = document.querySelectorAll('.income-input');
+        const incomeSecuredCb = document.getElementById('incomeSecuredCb');
+        
+        const scorePercentage = document.getElementById('scorePercentage');
+        const scoreBar = document.getElementById('scoreBar');
+        const scoreFeedback = document.getElementById('scoreFeedback');
+        const dailyTotalDisplay = document.getElementById('dailyTotalDisplay');
+
+        const macroTotalWealth = document.getElementById('macroTotalWealth');
+        const macroDaysWithIncome = document.getElementById('macroDaysWithIncome');
+        const macroDaysMissedIncome = document.getElementById('macroDaysMissedIncome');
+        const macroAvgConsistency = document.getElementById('macroAvgConsistency');
+        const macroDaysTracked = document.getElementById('macroDaysTracked');
+        const clearDataBtn = document.getElementById('clearDataBtn');
+
+        function formatUGX(amount) {
+            return amount.toLocaleString('en-US') + ' USh';
+        }
+
+        function initApp() {
+            loadDay(currentDay);
+            calculateMacroMetrics();
+            setupEventListeners();
+        }
+
+        function loadDay(day) {
+            currentDayDisplay.textContent = `Day ${day}`;
+            if (!trackerData[day]) {
+                trackerData[day] = { habits: {}, income: {}, incomeSecured: false };
+            }
+            const dayData = trackerData[day];
+            incomeSecuredCb.checked = dayData.incomeSecured || false;
+
+            habitCheckboxes.forEach(cb => {
+                const id = cb.getAttribute('data-habit');
+                cb.checked = dayData.habits[id] || false;
+            });
+
+            incomeInputs.forEach(input => {
+                const id = input.getAttribute('data-engine');
+                input.value = dayData.income[id] || '';
+            });
+
+            calculateDailyMetrics();
+        }
+
+        function calculateDailyMetrics() {
+            const totalHabits = habitCheckboxes.length;
+            let checks = 0;
+            habitCheckboxes.forEach(cb => { if (cb.checked) checks++; });
+            
+            const percent = totalHabits > 0 ? Math.round((checks / totalHabits) * 100) : 0;
+            scorePercentage.textContent = `${percent}%`;
+            scoreBar.style.width = `${percent}%`;
+
+            if(percent === 100) scoreFeedback.textContent = "Flawless day! Maximum multiplier verified.";
+            else if(percent >= 50) scoreFeedback.textContent = "Solid progress. Keep pushing.";
+            else if(checks > 0) scoreFeedback.textContent = "Foundation built. Keep moving up.";
+            else scoreFeedback.textContent = "Check off habits to track data.";
+
+            let dayRevenue = 0;
+            incomeInputs.forEach(input => {
+                const val = parseInt(input.value, 10);
+                if (!isNaN(val) && val > 0) dayRevenue += val;
+            });
+            dailyTotalDisplay.textContent = formatUGX(dayRevenue);
+
+            if (dayRevenue > 0 && !incomeSecuredCb.checked) {
+                incomeSecuredCb.checked = true;
+            }
+
+            saveCurrentDayState(percent, dayRevenue);
+        }
+
+        function saveCurrentDayState(computedScore, computedRevenue) {
+            if (!trackerData[currentDay]) trackerData[currentDay] = { habits: {}, income: {}, incomeSecured: false };
+            trackerData[currentDay].incomeSecured = incomeSecuredCb.checked;
+
+            habitCheckboxes.forEach(cb => {
+                trackerData[currentDay].habits[cb.getAttribute('data-habit')] = cb.checked;
+            });
+
+            incomeInputs.forEach(input => {
+                const val = parseInt(input.value, 10);
+                trackerData[currentDay].income[input.getAttribute('data-engine')] = !isNaN(val) ? val : 0;
+            });
+
+            trackerData[currentDay].metaScore = computedScore;
+            trackerData[currentDay].metaRevenue = computedRevenue;
+
+            let changesFound = incomeSecuredCb.checked;
+            habitCheckboxes.forEach(cb => { if(cb.checked) changesFound = true; });
+            incomeInputs.forEach(input => { if(parseInt(input.value, 10) > 0) changesFound = true; });
+            trackerData[currentDay].hasData = changesFound;
+
+            localStorage.setItem('sevenMonthTrackerData', JSON.stringify(trackerData));
+        }
+
+        function calculateMacroMetrics() {
+            let runningWealthSum = 0;
+            let runningConsistencySum = 0;
+            let activeDaysCount = 0;
+            let daysWithIncomeCount = 0;
+            let daysMissedIncomeCount = 0;
+
+            for (let i = 1; i <= MAX_DAYS; i++) {
+                if (trackerData[i] && trackerData[i].hasData) {
+                    activeDaysCount++;
+                    runningWealthSum += trackerData[i].metaRevenue || 0;
+                    runningConsistencySum += trackerData[i].metaScore || 0;
+                    
+                    if (trackerData[i].incomeSecured) {
+                        daysWithIncomeCount++;
+                    } else {
+                        daysMissedIncomeCount++;
+                    }
+                }
+            }
+
+            const finalAvgScore = activeDaysCount > 0 ? Math.round(runningConsistencySum / activeDaysCount) : 0;
+
+            macroTotalWealth.textContent = formatUGX(runningWealthSum);
+            macroDaysWithIncome.textContent = `${daysWithIncomeCount} Days`;
+            macroDaysMissedIncome.textContent = `${daysMissedIncomeCount} Days`;
+            macroAvgConsistency.textContent = `${finalAvgScore}%`;
+            macroDaysTracked.textContent = `${activeDaysCount} / ${MAX_DAYS}`;
+        }
+
+        function setupEventListeners() {
+            incomeSecuredCb.addEventListener('change', () => { calculateDailyMetrics(); calculateMacroMetrics(); });
+            habitCheckboxes.forEach(cb => { cb.addEventListener('change', () => { calculateDailyMetrics(); calculateMacroMetrics(); }); });
+            incomeInputs.forEach(input => { input.addEventListener('input', () => { calculateDailyMetrics(); calculateMacroMetrics(); }); });
+
+            prevDayBtn.addEventListener('click', () => { if (currentDay > 1) { currentDay--; loadDay(currentDay); } });
+            nextDayBtn.addEventListener('click', () => { if (currentDay < MAX_DAYS) { currentDay++; loadDay(currentDay); } });
+
+            clearDataBtn.addEventListener('click', () => {
+                if (confirm("Reset historical data permanently?")) {
+                    localStorage.removeItem('sevenMonthTrackerData');
+                    trackerData = {}; currentDay = 1; loadDay(currentDay); calculateMacroMetrics();
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
